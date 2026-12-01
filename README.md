@@ -39,6 +39,7 @@ Rotinas de armazenagem, separação, conferência e expedição.
 | [Etiqueta de Palete (QR Code)](wms/EtiquetaQRCode/README.md) | Impressão da etiqueta de palete e leitura no inventário. |
 | [Spool de Etiquetas – LISASPOOL](wms/LisaSpool/README.md) | Monitor de impressão de etiquetas configurado por filial e estação. |
 | [Alteração de Transportadora (ACD)](wms/AltTransporte/README.md) | Troca da transportadora do pedido pelo coletor. |
+| [Numeros de Serie](wms/NumerosSerie/README.md) | Troca da transportadora do pedido pelo coletor. |
 
 ---
 
