@@ -38,7 +38,8 @@
   - [6.3 Monitor de Endereçamento](#63-monitor-de-endereçamento)
 - [7. Saída](#7-saída)
   - [7.1 Monitor de Expedição](#71-monitor-de-expedição)
-  - [7.2 Monitor de Romaneios](#72-monitor-de-romaneios)
+  - [7.2 Conferência Embarque](#72-conferência-embarque)
+  - [7.3 Monitor de Romaneios](#73-monitor-de-romaneios)
 - [8. Estoque – Ressuprimento](#8-estoque--ressuprimento)
 - [9. Consultas – Consultar Pedidos](#9-consultas--consultar-pedidos)
 - [10. Integrações](#10-integrações)
@@ -556,13 +557,49 @@ Acompanha os pedidos na etapa final do fluxo: Conferido, A Expedir e Finalizado.
 
 Colunas: Filial, Status, Romaneio, Pedido, Pedido do cliente, Cliente, Data, Transportadora, Nota, NF API, Grupo e Campanha.
 
-### 7.2 Monitor de Romaneios
+### 7.2 Conferência Embarque
+
+Acompanha a conferência dos pedidos no embarque: o que foi pedido, o que foi conferido, onde há diferença e se o faturamento já foi enviado. O que exige ação aparece primeiro na fila.
+
+<p align="center">
+  <img src="imagens/28-conferencia-embarque.jpg" alt="Conferência Embarque"><br>
+  <sub><b>Figura 28</b> — Conferência Embarque</sub>
+</p>
+
+| Nº | Item | Descrição |
+|---|---|---|
+| 1 | **Filtros** | Filiais (recarrega os dados) e status da conferência. O número indica quantos filtros estão ativos. |
+| 2 | **Janela** | Quantos dias para trás a tela consulta (ex.: últ. 15 dias), conforme o cadastro do usuário. Conferências **abertas** aparecem em qualquer período. |
+| 3 | **Hoje / 7 dias / Todos** | Período exibido, com a quantidade de conferências em cada um. |
+| 4 | **O que exige ação** | Cartões Divergência, Fat. pendente, Parada, Em conferência e Conferida. Clique para filtrar a fila. |
+| 5 | **Indicadores** | Conferências no período, peças conferidas × pedidas, acuracidade (conferências fechadas sem diferença), tempo médio por conferência fechada e quantidade de conferentes. |
+| 6 | **Lentes** | Por pedido, Por conferente (produtividade e acuracidade de cada um) e Por cliente. |
+| 7 | **Busca** | Por pedido, pedido do cliente, cliente, conferente ou SKU. |
+| 8 | **Ordenação** | Situação mais grave primeiro (padrão). |
+| 9 | **Conferência** | Clique na seta para expandir e ver item a item, com os SKUs com falta ou sobra em primeiro lugar (há opção de listar só os itens com diferença). A linha mostra cliente, pedido do cliente, conferente, início da conferência e há quanto tempo está aberta. |
+| 10 | **Progresso** | Peças conferidas × peças do pedido. |
+| 11 | **Faltam** | Quantidade de peças que ainda faltam conferir. |
+| 12 | **Situação** | Da conferência (selo único por conferência). |
+
+| Situação | Significado |
+|---|---|
+| DIVERGÊNCIA | Conferência fechada com diferença (falta ou sobra) entre pedido e conferido. |
+| FAT. PENDENTE | Conferência concluída, mas o faturamento ainda não foi enviado. |
+| PARADA | Conferência aberta há mais de 2 horas sem ser concluída. |
+| EM CONFERÊNCIA | Conferência em andamento. |
+| CONFERIDA | Conferência fechada sem diferença e faturamento enviado. |
+
+### Regra
+
+> Conferências **Paradas** costumam indicar pedido esquecido no embarque ou item não encontrado. Confira com o conferente indicado na linha antes de fechar o carregamento.
+
+### 7.3 Monitor de Romaneios
 
 Acompanha os romaneios de entrada, saída, devolução e cancelamento. O que exige ação aparece primeiro.
 
 <p align="center">
-  <img src="imagens/28-monitor-romaneios.jpg" alt="Monitor de Romaneios"><br>
-  <sub><b>Figura 28</b> — Monitor de Romaneios</sub>
+  <img src="imagens/29-monitor-romaneios.jpg" alt="Monitor de Romaneios"><br>
+  <sub><b>Figura 29</b> — Monitor de Romaneios</sub>
 </p>
 
 | Nº | Item | Descrição |
@@ -575,8 +612,8 @@ Acompanha os romaneios de entrada, saída, devolução e cancelamento. O que exi
 | 6 | **Exportar** | Para CSV. |
 
 <p align="center">
-  <img src="imagens/29-romaneio-expandido.jpg" alt="Monitor de Romaneios – romaneio expandido"><br>
-  <sub><b>Figura 29</b> — Monitor de Romaneios – romaneio expandido</sub>
+  <img src="imagens/30-romaneio-expandido.jpg" alt="Monitor de Romaneios – romaneio expandido"><br>
+  <sub><b>Figura 30</b> — Monitor de Romaneios – romaneio expandido</sub>
 </p>
 
 | Nº | Item | Descrição |
@@ -592,8 +629,8 @@ Acompanha os romaneios de entrada, saída, devolução e cancelamento. O que exi
 Identifica os produtos com separação **interrompida** por falta de estoque no endereço de picking e mostra de quais pulmões transferir para retomar a separação. Gera o mapa de transferência em PDF.
 
 <p align="center">
-  <img src="imagens/30-ressuprimento.jpg" alt="Painel de Ressuprimento"><br>
-  <sub><b>Figura 30</b> — Painel de Ressuprimento</sub>
+  <img src="imagens/31-ressuprimento.jpg" alt="Painel de Ressuprimento"><br>
+  <sub><b>Figura 31</b> — Painel de Ressuprimento</sub>
 </p>
 
 | Nº | Item | Descrição |
@@ -606,8 +643,8 @@ Identifica os produtos com separação **interrompida** por falta de estoque no 
 | 6 | **Ordenação** | Impacto (pedidos), documentos, peças necessárias ou SKU. |
 
 <p align="center">
-  <img src="imagens/31-ressuprimento-mapa.jpg" alt="Ressuprimento – SKU expandido e geração do mapa"><br>
-  <sub><b>Figura 31</b> — Ressuprimento – SKU expandido e geração do mapa</sub>
+  <img src="imagens/32-ressuprimento-mapa.jpg" alt="Ressuprimento – SKU expandido e geração do mapa"><br>
+  <sub><b>Figura 32</b> — Ressuprimento – SKU expandido e geração do mapa</sub>
 </p>
 
 | Nº | Item | Descrição |
@@ -627,8 +664,8 @@ Identifica os produtos com separação **interrompida** por falta de estoque no 
 Consulta pedidos por período, filial, cliente, grupo, status e número, para análise, auditoria e conferência com o cliente. Diferente dos monitores, esta tela **só consulta quando você pede**.
 
 <p align="center">
-  <img src="imagens/32-consulta-pedidos.jpg" alt="Consulta de Pedidos – tela inicial"><br>
-  <sub><b>Figura 32</b> — Consulta de Pedidos – tela inicial</sub>
+  <img src="imagens/33-consulta-pedidos.jpg" alt="Consulta de Pedidos – tela inicial"><br>
+  <sub><b>Figura 33</b> — Consulta de Pedidos – tela inicial</sub>
 </p>
 
 | Nº | Item | Descrição |
@@ -636,8 +673,8 @@ Consulta pedidos por período, filial, cliente, grupo, status e número, para an
 | 1 | — | Defina o período (máximo de 31 dias por consulta) e clique em **Filtros → Aplicar**. |
 
 <p align="center">
-  <img src="imagens/33-consulta-pedidos-filtros.jpg" alt="Consulta de Pedidos – filtros"><br>
-  <sub><b>Figura 33</b> — Consulta de Pedidos – filtros</sub>
+  <img src="imagens/34-consulta-pedidos-filtros.jpg" alt="Consulta de Pedidos – filtros"><br>
+  <sub><b>Figura 34</b> — Consulta de Pedidos – filtros</sub>
 </p>
 
 | Nº | Item | Descrição |
@@ -650,8 +687,8 @@ Consulta pedidos por período, filial, cliente, grupo, status e número, para an
 | 6 | **Aplicar** | Executa a consulta. |
 
 <p align="center">
-  <img src="imagens/34-consulta-pedidos-resultado.jpg" alt="Consulta de Pedidos – resultado"><br>
-  <sub><b>Figura 34</b> — Consulta de Pedidos – resultado</sub>
+  <img src="imagens/35-consulta-pedidos-resultado.jpg" alt="Consulta de Pedidos – resultado"><br>
+  <sub><b>Figura 35</b> — Consulta de Pedidos – resultado</sub>
 </p>
 
 | Nº | Item | Descrição |
@@ -672,8 +709,8 @@ Consulta pedidos por período, filial, cliente, grupo, status e número, para an
 Guia de integração e referência das APIs do WMS da Lisa, para equipes de clientes e parceiros que conectam sistemas externos. Clientes sem usuário no Protheus acessam pelo link **Acesso à integração** da tela de login, com credencial de convidado.
 
 <p align="center">
-  <img src="imagens/35-integracoes.jpg" alt="Guia de Integrações"><br>
-  <sub><b>Figura 35</b> — Guia de Integrações</sub>
+  <img src="imagens/36-integracoes.jpg" alt="Guia de Integrações"><br>
+  <sub><b>Figura 36</b> — Guia de Integrações</sub>
 </p>
 
 | Nº | Item | Descrição |
@@ -694,8 +731,8 @@ Guia de integração e referência das APIs do WMS da Lisa, para equipes de clie
 Área exclusiva para administradores. Controla quem acessa a plataforma, o que cada usuário vê e os parâmetros do sistema. Tem três abas: **Usuários**, **Sistema** (parâmetros por módulo) e **Segurança** (sessões abertas e tentativas de login).
 
 <p align="center">
-  <img src="imagens/36-administracao.jpg" alt="Administração de Usuários"><br>
-  <sub><b>Figura 36</b> — Administração de Usuários</sub>
+  <img src="imagens/37-administracao.jpg" alt="Administração de Usuários"><br>
+  <sub><b>Figura 37</b> — Administração de Usuários</sub>
 </p>
 
 | Nº | Item | Descrição |
@@ -706,8 +743,8 @@ Guia de integração e referência das APIs do WMS da Lisa, para equipes de clie
 | 4 | **Ações por conta** | Editar, copiar configurações para outro usuário e excluir. |
 
 <p align="center">
-  <img src="imagens/37-admin-conta-geral.jpg" alt="Manutenção de conta – Geral"><br>
-  <sub><b>Figura 37</b> — Manutenção de conta – Geral</sub>
+  <img src="imagens/38-admin-conta-geral.jpg" alt="Manutenção de conta – Geral"><br>
+  <sub><b>Figura 38</b> — Manutenção de conta – Geral</sub>
 </p>
 
 | Nº | Item | Descrição |
@@ -718,8 +755,8 @@ Guia de integração e referência das APIs do WMS da Lisa, para equipes de clie
 | 4 | **Atualizar** | Grava as alterações (Cancelar descarta). |
 
 <p align="center">
-  <img src="imagens/38-admin-conta-permissoes.jpg" alt="Manutenção de conta – Permissões"><br>
-  <sub><b>Figura 38</b> — Manutenção de conta – Permissões</sub>
+  <img src="imagens/39-admin-conta-permissoes.jpg" alt="Manutenção de conta – Permissões"><br>
+  <sub><b>Figura 39</b> — Manutenção de conta – Permissões</sub>
 </p>
 
 | Nº | Item | Descrição |
@@ -776,7 +813,7 @@ Nas demais abas da conta:
 
 ### Módulos não exibidos neste manual
 
-Os módulos **Conferência Embarque**, **Controle de Rolos** e **Relatórios** existem na plataforma, mas não estavam liberados para o perfil usado na captura das telas. Eles serão incluídos numa próxima versão deste manual.
+Os módulos **Controle de Rolos** e **Relatórios** existem na plataforma, mas não estavam liberados para o perfil usado na captura das telas. Eles serão incluídos numa próxima versão deste manual.
 
 ---
 
@@ -801,6 +838,7 @@ Os módulos **Conferência Embarque**, **Controle de Rolos** e **Relatórios** e
 |---|---|
 | AnnaLisa (`annalisadashboard.netlify.app`) | Tela do usuário: monitores, consultas, integrações e administração. |
 | `LISWS002` / `AnnaLisa.Dashboard.*` | API dos monitores: separação, ondas, painel por hora, tempos, similares, veículos, recebimento, endereçamento, expedição, romaneios, ressuprimento e consulta de pedidos. |
+| `AnnaLisa.Dashboard.Monitores.Conferencia.Embarque` | Conferência Embarque: pedido × conferido por item, situação, conferentes e faturamento. |
 | `AnnaLisa.Dashboard.StatusPedidoController` | Grava e controla o status do pedido e do log de status. |
 | `ZAH` | Status do pedido no monitor (`ZAH_STAPED`, `ZAH_SATSEP`) e log de alteração de status (`ZAH_LOGSTS`). |
 | `SZ1` | Notas pendentes de classificação (Consulta Geral do Endereçamento). |
@@ -820,9 +858,10 @@ Os módulos **Conferência Embarque**, **Controle de Rolos** e **Relatórios** e
 6. **Baixar Apanhe** só aparece para quem tem a permissão e pede confirmação antes de executar.
 7. Pedido **cancelado** não pode ter o status alterado.
 8. Pedidos **Interrompidos** são tratados no Ressuprimento: transferir do pulmão para o picking pelo mapa de transferência.
-9. A Consulta de Pedidos aceita até 31 dias por consulta, dentro do histórico permitido; o resultado não fica salvo.
-10. Fechar o navegador sem **Encerrar sessão** bloqueia a sessão por 5 minutos.
-11. O portal de Tickets tem manual próprio: [Painel de Tickets](../atendimento/ManualTickets/README.md).
+9. Na Conferência Embarque, conferência aberta há mais de 2 horas fica **Parada**; conferências abertas aparecem em qualquer período.
+10. A Consulta de Pedidos aceita até 31 dias por consulta, dentro do histórico permitido; o resultado não fica salvo.
+11. Fechar o navegador sem **Encerrar sessão** bloqueia a sessão por 5 minutos.
+12. O portal de Tickets tem manual próprio: [Painel de Tickets](../atendimento/ManualTickets/README.md).
 
 ---
 
