@@ -36,7 +36,7 @@
 
 ## 1. Objetivo
 
-A rotina **Inventario Ciclico** (`LISAIGM`) **cria o inventário do estoque de forma automática**: o usuário escolhe o que quer contar (por exemplo, endereços sem movimento há muito tempo, ou todo o estoque) e o sistema monta os mestres de inventário, acompanha a contagem e mostra as diferenças.
+A rotina **Inventario** (`LISAIGM`) **cria o inventário do estoque de forma automática**: o usuário escolhe o que quer contar (por exemplo, endereços sem movimento há muito tempo, ou todo o estoque) e o sistema monta os mestres de inventário, acompanha a contagem e mostra as diferenças.
 
 Existem dois tipos de inventário:
 
@@ -52,7 +52,7 @@ Existem dois tipos de inventário:
 
 **Fonte:** `LISAIGM.PRW`
 
-**Acesso:** Protheus › programa **Inventario Ciclico**.
+**Acesso:** Protheus › Modulo WMS > Personalziados>  **Inventario**.
 
 **Tabelas:** `ZCN` (ciclo) e `ZCM` (itens do ciclo), além das tabelas padrão `CBA`, `CBB`, `CBC`, `SB7` e `SBF`.
 
