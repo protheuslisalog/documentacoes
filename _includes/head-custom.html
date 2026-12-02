@@ -1,4 +1,105 @@
-<!-- Contador de acessos (GoatCounter) — sem cookies, não identifica pessoas -->
-<!-- Troque "lisadocs" pelo código escolhido ao criar a conta em goatcounter.com -->
-<script data-goatcounter="https://lisadocs.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<!-- ============================================================
+     Contador de acessos (GoatCounter) + identificação da filial
+     - Conta as visitas às páginas (anônimo, sem cookies)
+     - Na primeira visita pergunta a filial; a escolha fica salva
+       no navegador e é enviada ao GoatCounter como "filial/XX-UF"
+     ============================================================ -->
+<style>
+  #lisaFilialFundo{position:fixed;inset:0;background:rgba(22,38,75,.55);display:flex;align-items:center;justify-content:center;z-index:9999;font-family:"Segoe UI",Roboto,Arial,sans-serif}
+  #lisaFilialCaixa{background:#fff;border-radius:10px;border-top:5px solid #273e74;box-shadow:0 8px 30px rgba(0,0,0,.25);padding:24px 28px;width:min(420px,92vw)}
+  #lisaFilialCaixa img{height:40px;display:block;margin-bottom:12px}
+  #lisaFilialCaixa h3{margin:0 0 6px;color:#273e74;font-size:19px}
+  #lisaFilialCaixa p{margin:0 0 14px;color:#5b6b7a;font-size:14px;line-height:1.5}
+  #lisaFilialCaixa select{width:100%;padding:9px 10px;font-size:15px;border:1px solid #bdbfc1;border-radius:6px;margin-bottom:6px}
+  #lisaFilialErro{color:#b3261e;font-size:13px;min-height:18px;margin-bottom:8px}
+  #lisaFilialCaixa button{width:100%;padding:10px;font-size:15px;font-weight:600;color:#fff;background:#273e74;border:0;border-radius:6px;cursor:pointer}
+  #lisaFilialCaixa button:hover{background:#495c8a}
+  #lisaFilialAviso{font-size:12px!important;margin:12px 0 0!important}
+  #lisaFilialSelo{position:fixed;left:12px;bottom:12px;z-index:9998;background:#fff;border:1px solid #bdbfc1;border-radius:14px;padding:4px 10px;font:12px "Segoe UI",Roboto,Arial,sans-serif;color:#495c8a;cursor:pointer;opacity:.85}
+  #lisaFilialSelo:hover{opacity:1;border-color:#273e74}
+</style>
+<script>
+(function(){
+  var GC_URL  = "https://lisadocs.goatcounter.com/count";
+  var CHAVE   = "lisa_filial";
+  var FILIAIS = [
+    ["01","ES","Matriz"],["02","SP"],["03","ES"],["05","SC"],["06","SC"],["07","SP"],
+    ["08","SC"],["09","ES"],["11","PB"],["12","SC"],["13","PB"],["14","MG"],
+    ["15","ES"],["16","PR"],["17","SP"],["18","MG"]
+  ];
+
+  function ler(){ try{ return localStorage.getItem(CHAVE); }catch(e){ return null; } }
+  function gravar(v){ try{ localStorage.setItem(CHAVE, v); }catch(e){} }
+  function rotulo(cod){
+    for(var i=0;i<FILIAIS.length;i++){ var f=FILIAIS[i];
+      if(f[0]+"-"+f[1]===cod) return "Filial "+f[0]+" – "+f[1]+(f[2]?" ("+f[2]+")":""); }
+    return "Filial "+cod;
+  }
+
+  /* envia a filial ao GoatCounter como evento (1 por sessão) */
+  function enviarFilial(cod){
+    if(!cod) return;
+    var tentar = function(n){
+      if(window.goatcounter && window.goatcounter.count){
+        window.goatcounter.count({ path:"filial/"+cod, title:rotulo(cod), event:true });
+      } else if(n < 20){ setTimeout(function(){ tentar(n+1); }, 300); }
+    };
+    tentar(0);
+  }
+
+  function selo(cod){
+    var s = document.getElementById("lisaFilialSelo");
+    if(!s){ s=document.createElement("div"); s.id="lisaFilialSelo"; s.title="Trocar filial";
+            s.onclick=function(){ janela(true); }; document.body.appendChild(s); }
+    s.textContent = rotulo(cod) + "  ✎";
+  }
+
+  function janela(troca){
+    if(document.getElementById("lisaFilialFundo")) return;
+    var atual = ler();
+    var opcoes = '<option value="">Selecione a sua filial…</option>';
+    FILIAIS.forEach(function(f){
+      var v=f[0]+"-"+f[1];
+      opcoes += '<option value="'+v+'"'+(v===atual?" selected":"")+'>'+f[0]+" – "+f[1]+(f[2]?" ("+f[2]+")":"")+'</option>';
+    });
+    var fundo = document.createElement("div");
+    fundo.id = "lisaFilialFundo";
+    fundo.innerHTML =
+      '<div id="lisaFilialCaixa" role="dialog" aria-modal="true" aria-labelledby="lisaFilialTit">' +
+        '<img src="https://protheuslisalog.github.io/documentacoes/imagens/logo-lisa.png" alt="Lisa Logística">' +
+        '<h3 id="lisaFilialTit">'+(troca?"Trocar filial":"Bem-vindo ao Manual de Sistemas")+'</h3>' +
+        '<p>Informe a filial em que você trabalha. Pedimos só uma vez neste navegador.</p>' +
+        '<select id="lisaFilialSel" aria-label="Filial">'+opcoes+'</select>' +
+        '<div id="lisaFilialErro"></div>' +
+        '<button id="lisaFilialOk" type="button">Continuar</button>' +
+        '<p id="lisaFilialAviso">Usamos a filial apenas para contar acessos ao manual por filial. Seu nome não é registrado.</p>' +
+      '</div>';
+    document.body.appendChild(fundo);
+    var sel = document.getElementById("lisaFilialSel");
+    sel.onchange = function(){ document.getElementById("lisaFilialErro").textContent=""; };
+    document.getElementById("lisaFilialOk").onclick = function(){
+      if(!sel.value){ document.getElementById("lisaFilialErro").textContent="Selecione uma filial para continuar."; sel.focus(); return; }
+      gravar(sel.value);
+      fundo.remove();
+      selo(sel.value);
+      enviarFilial(sel.value);
+    };
+    sel.focus();
+  }
+
+  /* carrega o contador do GoatCounter */
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "//gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", GC_URL);
+  document.head.appendChild(s);
+
+  function iniciar(){
+    var cod = ler();
+    if(cod){ selo(cod); enviarFilial(cod); }
+    else   { janela(false); }
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
+  else iniciar();
+})();
+</script>
