@@ -96,16 +96,6 @@ Portal operacional de monitoramento integrado ao Protheus.
 
 ---
 
-## 7. AnnaLisa
-
-Portal operacional de monitoramento integrado ao Protheus.
-
-| Manual | Descrição |
-|---|---|
-| [Manual do AnnaLisa](ManualAnnaLisa/README.md) | Monitores de separação, entrada, saída e estoque, consulta de pedidos, integrações e administração. |
-
----
-
 ## Como encontrar uma informação
 
 | Procurando… | Vá para |
@@ -115,7 +105,6 @@ Portal operacional de monitoramento integrado ao Protheus.
 | Integração por API com clientes | [APIs de Integração](#3-apis-de-integração) |
 | Uso do aplicativo no celular | [Aplicativo Lisalog](#4-aplicativo-lisalog) |
 | Como abrir um chamado | [Atendimento T.I.](#6-atendimento-ti) |
-| Acompanhar a operação no AnnaLisa | [AnnaLisa](#7-annalisa) |
 | Acompanhar a operação no AnnaLisa | [AnnaLisa](#7-annalisa) |
 
 ---
