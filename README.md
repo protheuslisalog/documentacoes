@@ -40,6 +40,7 @@ Rotinas de armazenagem, separação, conferência e expedição.
 | [Spool de Etiquetas – LISASPOOL](wms/LisaSpool/README.md) | Monitor de impressão de etiquetas configurado por filial e estação. |
 | [Alteração de Transportadora (ACD)](wms/AltTransporte/README.md) | Troca da transportadora do pedido pelo coletor. |
 | [Numeros de Serie](wms/NumerosSerie/README.md) | Troca da transportadora do pedido pelo coletor. |
+| [Controle de Rolos](wms/ControleRolos/README.md) | Pré-pedido de rolos: inclusão, separação no Protheus, coletor e aplicativo, aprovação e geração do pedido. |
 
 ---
 
