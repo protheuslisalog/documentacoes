@@ -27,14 +27,17 @@
 - [8. Pastas Kardex](#8-pastas-kardex)
 - [9. Pasta Movimentos](#9-pasta-movimentos)
 - [10. Pasta Poder Terc.](#10-pasta-poder-terc)
-- [11. Sequência de Abastecimento](#11-sequência-de-abastecimento)
-- [12. Exportar para o Excel](#12-exportar-para-o-excel)
-- [13. Filtrar Período](#13-filtrar-período)
-- [14. Divergência – o que fazer](#14-divergência--o-que-fazer)
-- [15. Perguntas frequentes](#15-perguntas-frequentes)
-- [16. Perfil administrador](#16-perfil-administrador)
-- [17. Resumo das Regras](#17-resumo-das-regras)
-- [18. Histórico de versões](#18-histórico-de-versões)
+- [11. Pasta End. Visitados](#11-pasta-end-visitados)
+  - [11.1 Como ler](#111-como-ler)
+  - [11.2 Exemplo: pallet perdido](#112-exemplo-pallet-perdido)
+- [12. Sequência de Abastecimento](#12-sequência-de-abastecimento)
+- [13. Exportar para o Excel](#13-exportar-para-o-excel)
+- [14. Filtrar Período](#14-filtrar-período)
+- [15. Divergência – o que fazer](#15-divergência--o-que-fazer)
+- [16. Perguntas frequentes](#16-perguntas-frequentes)
+- [17. Perfil administrador](#17-perfil-administrador)
+- [18. Resumo das Regras](#18-resumo-das-regras)
+- [19. Histórico de versões](#19-histórico-de-versões)
 
 ---
 
@@ -53,7 +56,7 @@ Ela substitui as consultas pelos **Genéricos**, que leem a tabela inteira e dei
 | Perfil | O que acessa |
 |---|---|
 | Usuário comum | **Modo consulta**: todas as pastas, filtros, pesquisa, Visualizar, Seq. Abastecimento e Excel. **Não altera nada** na base. |
-| Administrador (grupo `000000`) | Rotina completa: as mesmas pastas, mais os botões de ajuste e o botão **Parâmetros** (seção 16). |
+| Administrador (grupo `000000`) | Rotina completa: as mesmas pastas, mais os botões de ajuste e o botão **Parâmetros** (seção 17). |
 
 Este documento descreve o **modo consulta**.
 
@@ -104,7 +107,7 @@ Os números em vermelho identificam cada item da tela. Nas tabelas, a coluna **N
 | 3 | **Botões** | **Processar**, **Excel**, **Seq. Abastec.** e **Sair**. |
 | 4 | **Linha do cliente** | Cliente, Grupo, EAN e Cód. Clac do produto. |
 | 5 | **Pastas** | Cada pasta mostra uma parte do estoque. |
-| 6 | **Setas** | Mostram as pastas que não cabem na largura (Kardex Lote, Kardex End., Movimentos, Poder Terc.). |
+| 6 | **Setas** | Mostram as pastas que não cabem na largura (Kardex Lote, Kardex End., Movimentos, Poder Terc., End. Visitados). |
 | 7 | **Área da pasta** | Conteúdo da pasta aberta. Ao abrir, aparece a pasta **Saldo**. |
 | 8 | **Modo consulta** | Aviso de que a tela está somente para leitura. |
 
@@ -123,6 +126,7 @@ Os números em vermelho identificam cada item da tela. Nas tabelas, a coluna **N
 | **Kardex End.** | Histórico por endereço, com usuário. | 8.3 |
 | **Movimentos** | Cada Num.Seq. e a quantidade em cada parte do sistema. | 9 |
 | **Poder Terc.** | Remessas de/para terceiros e devoluções. | 10 |
+| **End. Visitados** | Todos os endereços por onde o produto passou, agrupados por endereço + lote. | 11 |
 
 ---
 
@@ -156,8 +160,8 @@ Só **Produto**, **Local** e **Limite** podem ser digitados. Os demais campos s�
 | 17 | **Data Inicial** | Dia seguinte ao último fechamento. |
 | 18 | **Data Final** | Igual ao Limite. |
 | 19 | **Processar** | Busca as informações e preenche todas as pastas. |
-| 20 | **Excel** | Exporta a pasta aberta ou todas (seção 12). |
-| 21 | **Seq. Abastec.** | Sequência de abastecimento do produto no armazém (seção 11). |
+| 20 | **Excel** | Exporta a pasta aberta ou todas (seção 13). |
+| 21 | **Seq. Abastec.** | Sequência de abastecimento do produto no armazém (seção 12). |
 | 22 | **Sair** | Fecha a rotina. |
 
 ### 4.1 Período
@@ -170,7 +174,7 @@ A conta da análise é sempre:
 - **Data Inicial** = dia seguinte ao fechamento.
 - **Data Final** = Limite.
 
-> 💡 Quase nunca é preciso mudar o **Limite**. Para ver só um pedaço do kardex, use o **Filtrar Período** (seção 13), que não mexe no cálculo.
+> 💡 Quase nunca é preciso mudar o **Limite**. Para ver só um pedaço do kardex, use o **Filtrar Período** (seção 14), que não mexe no cálculo.
 
 Quando **Último Fechamento** fica em branco, o produto **nunca teve fechamento** no armazém antes do Limite: o Saldo Inicial fica zerado e a rotina considera todas as movimentações.
 
@@ -440,7 +444,7 @@ Histórico em ordem de data, começando no fechamento, com o saldo depois de cad
 | Nº | Item | Descrição |
 |---|---|---|
 | 1 | **Saldo Final** | Saldo depois do último movimento. Não muda com o filtro. |
-| 2 | **Filtrar Período** | Mostra só um período (seção 13). |
+| 2 | **Filtrar Período** | Mostra só um período (seção 14). |
 | 3 | **Processar** | Recalcula o kardex do armazém. |
 | 4 | **Fechamento** | Saldo do último fechamento. |
 | 5 | **TES/TM** | Até 500 entrada; acima de 500 saída. |
@@ -505,7 +509,7 @@ Cada linha é um **Num.Seq.**; as colunas mostram a quantidade do mesmo moviment
 | 2 | **Processar** | Recarrega a lista. |
 | 3 | **Pesquisar** | Procura um Num.Seq. ou outra coluna (Figura 21). |
 | 4 | **Visualizar** | Abre o movimento selecionado (Figura 22). |
-| 5 | **Período** | Filtro de período (seção 13). Com filtro, mostra **Período (\*)**. |
+| 5 | **Período** | Filtro de período (seção 14). Com filtro, mostra **Período (\*)**. |
 | 6 | **Num.Seq.** | Número do movimento. |
 | 7 | **Quantidades** | NF Entrada, NF Saída, Mov.Int.Ent., Mov.Int.Saída, Lote Ent., Lote Saída, WMS Ent., WMS Saída. |
 
@@ -596,13 +600,124 @@ Selecione a linha e clique em **Visualizar**. A janela mostra todas as partes do
 
 ---
 
-## 11. Sequência de Abastecimento
+## 11. Pasta End. Visitados
+
+Lista **todos os endereços por onde o produto passou** no armazém, com **uma linha por endereço + lote**. Em cada linha aparecem quando o produto entrou e saiu, quanto entrou e saiu, quanto deveria haver, quanto o sistema diz que há e quem fez o último movimento.
+
+Serve para:
+
+- seguir o **caminho de um pallet ou lote** pelo armazém (ex.: pallet perdido);
+- descobrir **em quais endereços o produto já esteve**, inclusive os que hoje estão vazios;
+- achar o endereço onde o **saldo do sistema não bate** com os movimentos.
+
+**Fonte dos dados:** movimentos do WMS (`SDB`, sem estornos e só os que atualizam estoque), fechamento por endereço (`SBK`) e saldo atual por endereço (`SBF`). A estrutura vem do cadastro de endereços (`SBE` / `DC8`). Tudo é somado no banco em uma única consulta, por isso a pasta é rápida mesmo em produto com muito movimento.
+
+A pasta é preenchida pelo **Processar** do cabeçalho e abre no modo **Desde o fechamento**.
+
+### Botões e modos
+
+| Botão | O que faz |
+|---|---|
+| **Desde o fechamento** | Mostra só o período da análise (do dia seguinte ao último fechamento até o Limite) e parte do saldo de cada endereço no fechamento. É o modo em que **Saldo Calculado** e **Diferença** são confiáveis. |
+| **Todo o histórico** | Mostra **todos** os endereços por onde o produto já passou, sem limite de data (no exemplo, desde 08/2024). Não usa fechamento; o Saldo Calculado é a soma de tudo que entrou menos tudo que saiu. |
+| **Processar** | Recarrega a pasta no modo atual. |
+
+O botão do modo que já está ativo fica desabilitado. A linha de cima mostra o modo e quantas linhas (endereço + lote) foram encontradas.
+
+<p align="center">
+  <img src="imagens/25-end-visitados-historico.png" alt="End. Visitados – Todo o histórico (colunas da esquerda)"><br>
+  <sub><b>Figura 25</b> — End. Visitados – Todo o histórico (LIV220, armazém 70), colunas da esquerda</sub>
+</p>
+
+| Nº | Item | Descrição |
+|---|---|---|
+| 1 | **End. Visitados** | Última pasta da tela. Use as setas para chegar até ela. |
+| 2 | **Linha de informação** | Modo atual e quantidade de endereços/lotes (no exemplo, "Todo o histórico do produto no armazém 70 \| 40 endereço(s)/lote(s)"). |
+| 3 | **Desde o fechamento** | Volta ao período da análise. |
+| 4 | **Todo o histórico** | Mostra todos os endereços desde o primeiro movimento. Desabilitado quando já está neste modo. |
+| 5 | **Processar** | Recarrega a pasta. |
+| 6 | **Endereço** | Endereço por onde o produto passou (ex.: `BLOC`, `0928102`, `DS70`). |
+| 7 | **Estrutura** | Estrutura física do endereço (PICKING, PULMAO, DOCA...). |
+| 8 | **Lote** | Lote que passou pelo endereço. Em branco para produto sem lote (como o LIV220). |
+| 9 | **Primeira passagem** | Data do primeiro movimento do produto/lote naquele endereço. |
+| 10 | **Última passagem** | Data do último movimento naquele endereço. |
+| 11 | **Movimentos** | Quantos movimentos houve ali. |
+| 12 | **Fechamento** | Quantidade no último fechamento. No modo Todo o histórico fica sempre 0. |
+| 13 | **Linha DS70** | Doca: 334 movimentos e 13.662 unidades que entraram e saíram. É normal a doca ter muito movimento e saldo zero. |
+| 14 | **Linha 0930101** | Picking onde o produto está hoje: entraram 10.236, saíram 9.967, Saldo Calculado 269. |
+
+<p align="center">
+  <img src="imagens/26-end-visitados-historico-direita.png" alt="End. Visitados – Todo o histórico (colunas da direita)"><br>
+  <sub><b>Figura 26</b> — End. Visitados – Todo o histórico, colunas da direita</sub>
+</p>
+
+| Nº | Item | Descrição |
+|---|---|---|
+| 1 | **Saldo Calculado** | Fechamento + entradas – saídas. Mostra quanto **deveria** existir no endereço. |
+| 2 | **Diferença** | Saldo Calculado – Saldo Atual. |
+| 3 | **Situação** | Resumo da linha (tabela abaixo). |
+| 4 | **Primeira linha (BLOC)** | Endereço por onde o produto passou e saiu tudo: **Vazio (já saiu)**. O **Último usuário** mostra quem fez a última movimentação ali. |
+| 5 | **Linha 0930101** | Único endereço **Com saldo**: 269 calculado e 269 no sistema. |
+
+<p align="center">
+  <img src="imagens/27-end-visitados-fechamento.png" alt="End. Visitados – Desde o fechamento"><br>
+  <sub><b>Figura 27</b> — End. Visitados – Desde o fechamento (01/05/2026 a 04/12/2026), colunas da direita</sub>
+</p>
+
+| Nº | Item | Descrição |
+|---|---|---|
+| 1 | **Desde o fechamento** | Modo ativo (botão desabilitado). |
+| 2 | **Todo o histórico** | Troca para o histórico completo. |
+| 3 | **Processar** | Recarrega a pasta. |
+| 4 | **Movimentos** | Quantidade de movimentos no período. |
+| 5 | **Fechamento** | Saldo do endereço no último fechamento (`SBK`). Ex.: 216 na primeira linha. |
+| 6 | **Entradas** | Total que entrou no endereço no período. |
+| 7 | **Saídas** | Total que saiu no período. |
+| 8 | **Saldo Calculado** | 216 + 1.198 – 1.145 = **269**. |
+| 9 | **Saldo Atual** | Saldo gravado hoje no endereço (`SBF`): 269. |
+| 10 | **Diferença** | 269 – 269 = 0: o endereço está correto. |
+| 11 | **Situação** | **Com saldo**, **Vazio (já saiu)** ou **Diferença**. |
+| 12 | **Último usuário** | Quem fez o último movimento no endereço. Em branco quando o movimento foi automático. |
+| 13 | **Linha selecionada** | **Duplo clique** abre este endereço/lote na pasta **Kardex End.**, movimento por movimento. |
+
+### 11.1 Como ler
+
+| Situação | Quando aparece | O que significa |
+|---|---|---|
+| **Com saldo** | Saldo Atual maior que zero e sem diferença | O produto está nesse endereço hoje, e o sistema confere com os movimentos. |
+| **Vazio (já saiu)** | Saldo Atual zero e sem diferença | O produto passou por ali e saiu tudo. |
+| **Diferença** | Saldo Calculado diferente do Saldo Atual (só no modo **Desde o fechamento**) | O sistema diz uma quantidade, mas os movimentos dizem outra. **É o primeiro lugar para conferir fisicamente.** |
+
+- **Ordem das linhas:** por **lote** e, dentro do lote, pela **primeira passagem**. Lendo de cima para baixo, você vê o **caminho do lote** pelo armazém.
+- **Duplo clique** em uma linha leva à pasta **Kardex End.** já posicionada no endereço/lote. Se aparecer "Este endereço/lote não tem movimento no período da análise", a passagem foi antes do último fechamento (só existe no modo Todo o histórico).
+- **Último usuário** vem do movimento mais recente do endereço (`DB_USERLGI`).
+- No modo **Todo o histórico** a situação **Diferença** não é usada: sem o fechamento como ponto de partida, a conta não é confiável para isso.
+- **Excel:** a pasta exporta como as outras (**Excel › Pasta atual** ou **Todas**), com os números sem formatação, prontos para filtrar e somar.
+
+> 💡 **Doca, BLOC e endereços de passagem** costumam ter muitos movimentos e saldo zero. Isso é normal: o produto entra e sai logo em seguida.
+
+### 11.2 Exemplo: pallet perdido
+
+1. Informe o produto e o armazém e clique em **Processar**.
+2. Abra a pasta **End. Visitados**.
+3. Fique em **Desde o fechamento** se o pallet sumiu depois do último fechamento; use **Todo o histórico** se precisar ir mais para trás.
+4. Clique em **Excel › Pasta atual** e, na planilha, **filtre pelo lote** do pallet.
+5. Siga as linhas em ordem de **primeira passagem**: é o caminho que o lote fez.
+6. Confira primeiro no armazém:
+   - endereços com **Diferença**;
+   - endereços **Com saldo** que você não esperava;
+   - o endereço da **última passagem** do lote.
+7. Dê **duplo clique** no endereço suspeito para ver, na pasta **Kardex End.**, cada movimento com data, documento e **Usuário**.
+
+---
+
+## 12. Sequência de Abastecimento
 
 O botão **Seq. Abastec.** mostra, **somente para consulta**, a ordem em que o WMS procura e abastece os endereços do produto no armazém (`DC3`). Não é preciso processar antes.
 
 <p align="center">
-  <img src="imagens/25-seq-abastecimento.png" alt="Sequência de Abastecimento"><br>
-  <sub><b>Figura 25</b> — Sequência de Abastecimento (YBEY-YP1275, armazém 60)</sub>
+  <img src="imagens/28-seq-abastecimento.png" alt="Sequência de Abastecimento"><br>
+  <sub><b>Figura 28</b> — Sequência de Abastecimento (YBEY-YP1275, armazém 60)</sub>
 </p>
 
 | Nº | Item | Descrição |
@@ -616,8 +731,8 @@ O botão **Seq. Abastec.** mostra, **somente para consulta**, a ordem em que o W
 | 7 | **Fechar** | Fecha a janela. |
 
 <p align="center">
-  <img src="imagens/26-seq-abastecimento-direita.png" alt="Sequência de Abastecimento – colunas da direita"><br>
-  <sub><b>Figura 26</b> — Sequência de Abastecimento – colunas da direita</sub>
+  <img src="imagens/29-seq-abastecimento-direita.png" alt="Sequência de Abastecimento – colunas da direita"><br>
+  <sub><b>Figura 29</b> — Sequência de Abastecimento – colunas da direita</sub>
 </p>
 
 | Nº | Coluna | Descrição |
@@ -633,15 +748,15 @@ O botão **Seq. Abastec.** mostra, **somente para consulta**, a ordem em que o W
 
 ---
 
-## 12. Exportar para o Excel
+## 13. Exportar para o Excel
 
 1. Depois de processar, clique em **Excel**.
 2. Escolha **Pasta atual** ou **Todas**.
 3. No navegador a planilha é **baixada**; no Protheus instalado, abre sozinha no Excel.
 
 <p align="center">
-  <img src="imagens/27-excel.png" alt="Exportar para Excel"><br>
-  <sub><b>Figura 27</b> — Exportar para Excel</sub>
+  <img src="imagens/30-excel.png" alt="Exportar para Excel"><br>
+  <sub><b>Figura 30</b> — Exportar para Excel</sub>
 </p>
 
 | Nº | Item | Descrição |
@@ -659,15 +774,15 @@ O botão **Seq. Abastec.** mostra, **somente para consulta**, a ordem em que o W
 
 ---
 
-## 13. Filtrar Período
+## 14. Filtrar Período
 
 Disponível em **Kardex Arm.**, **Kardex Lote**, **Kardex End.** (botão **Filtrar Período**) e **Movimentos** (botão **Período**).
 
 > ⚠️ **O filtro só esconde linhas.** Os saldos continuam calculados desde o último fechamento: Saldo Final, coluna Saldo, status e pasta Saldo **não mudam**.
 
 <p align="center">
-  <img src="imagens/28-filtro-periodo.png" alt="Janela Filtrar Período"><br>
-  <sub><b>Figura 28</b> — Janela Filtrar Período</sub>
+  <img src="imagens/31-filtro-periodo.png" alt="Janela Filtrar Período"><br>
+  <sub><b>Figura 31</b> — Janela Filtrar Período</sub>
 </p>
 
 | Nº | Item | Descrição |
@@ -681,8 +796,8 @@ Disponível em **Kardex Arm.**, **Kardex Lote**, **Kardex End.** (botão **Filtr
 | 7 | **Cancelar** | Fecha sem mudar nada. |
 
 <p align="center">
-  <img src="imagens/29-filtro-aplicado.png" alt="Kardex Arm. com filtro de 05/05 a 07/05"><br>
-  <sub><b>Figura 29</b> — Kardex Arm. com filtro de 05/05 a 07/05</sub>
+  <img src="imagens/32-filtro-aplicado.png" alt="Kardex Arm. com filtro de 05/05 a 07/05"><br>
+  <sub><b>Figura 32</b> — Kardex Arm. com filtro de 05/05 a 07/05</sub>
 </p>
 
 | Nº | Item | Descrição |
@@ -701,7 +816,7 @@ Disponível em **Kardex Arm.**, **Kardex Lote**, **Kardex End.** (botão **Filtr
 
 ---
 
-## 14. Divergência – o que fazer
+## 15. Divergência – o que fazer
 
 1. Leia o **Diagnóstico** no rodapé da pasta Saldo.
 2. Clique no botão aceso do quadro **Divergências**.
@@ -715,7 +830,7 @@ Disponível em **Kardex Arm.**, **Kardex Lote**, **Kardex End.** (botão **Filtr
 
 ---
 
-## 15. Perguntas frequentes
+## 16. Perguntas frequentes
 
 <details>
 <summary><b>Apareceu "Produto não cadastrado".</b></summary>
@@ -778,6 +893,12 @@ Não há sequência cadastrada no armazém. Confira o **Local**.
 </details>
 
 <details>
+<summary><b>Perdi um pallet. Como vejo por onde o produto passou?</b></summary>
+
+Use a pasta **End. Visitados** (seção 11.2): ela lista todos os endereços por onde o produto/lote passou, com a primeira e a última passagem, o saldo e o último usuário.
+</details>
+
+<details>
 <summary><b>A planilha do Excel não abriu.</b></summary>
 
 No navegador ela é baixada: abra pela barra de downloads.
@@ -785,7 +906,7 @@ No navegador ela é baixada: abra pela barra de downloads.
 
 ---
 
-## 16. Perfil administrador
+## 17. Perfil administrador
 
 Usuários do grupo `000000` veem os códigos das tabelas no lugar dos nomes amigáveis e têm os botões abaixo. Eles só gravam com a manutenção ligada em **Parâmetros**.
 
@@ -804,10 +925,11 @@ Usuários do grupo `000000` veem os códigos das tabelas no lugar dos nomes amig
 | `MV_LOTEUNI` | Lógico | Parâmetro padrão. Quando `.T.`, o sub-lote não é usado nos ajustes. |
 | Gerar log (`ANALISE.LOG`) | Sim | Registra consultas e ajustes com data, hora, usuário e filial. |
 | Permitir manutenção na base | Não | Habilita os botões de ajuste. Sempre inicia desligado e pede confirmação. |
+| `MV_XANANLK` | `.T.` (opcional) | Leitura sem bloqueio no SQL Server. Não precisa existir; crie com `.F.` só para desligar. |
 
 ---
 
-## 17. Resumo das Regras
+## 18. Resumo das Regras
 
 1. Usuário comum abre em **modo consulta**: vê todas as pastas e não altera nada.
 2. O período vai do dia seguinte ao último fechamento (`SB9`) anterior ao Limite até o Limite.
@@ -821,13 +943,16 @@ Usuários do grupo `000000` veem os códigos das tabelas no lugar dos nomes amig
 10. Usuário do movimento: `D3_USUARIO` no movimento interno; `*_USERLGI` nos demais.
 11. Seq. Abastecimento (`DC3`) e Visualizar são somente leitura para todos.
 12. Consultas e exportações ficam registradas no `ANALISE.LOG`.
+13. End. Visitados agrupa os movimentos do WMS (`SDB`) por endereço + lote; no modo Desde o fechamento soma o fechamento (`SBK`) e compara com o `SBF`; no modo Todo o histórico não há limite de data.
+14. As consultas da rotina leem o banco sem bloqueio (`WITH (NOLOCK)`), para não ficar parada esperando outra rotina nem travar quem grava. Desliga com `MV_XANANLK = .F.`.
 
 ---
 
-## 18. Histórico de versões
+## 19. Histórico de versões
 
 | Versão | Data | Alteração |
 |---|---|---|
+| 2.1 | 04/12/2026 | Nova pasta **End. Visitados** (endereços por onde o produto passou, por endereço + lote, desde o fechamento ou todo o histórico). Leitura sem bloqueio no banco e correção da trava em produtos com muito movimento na pasta Movimentos. |
 | 2.0 | 03/12/2026 | Manual refeito: modo consulta com todas as pastas, nomes amigáveis, coluna Usuário (Kardex Arm., End. x WMS, Kardex End., Movimentos, Visualizar), botão Visualizar, Excel, cabeçalho com Cliente/Grupo/EAN/Cód. Clac, aviso de fechamento atrasado, pastas de lote escondidas, Filtrar Período e Seq. Abastecimento. |
 | 1.0 | 11/2026 | Primeira versão: modo consulta só com a pasta Saldo. |
 
