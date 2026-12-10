@@ -32,7 +32,9 @@ Rotinas de armazenagem, separação, conferência e expedição.
 | Manual | Descrição |
 |---|---|
 | [Conferência 1PN](wms/conferencia1pn/README.md) | Conferência de pedidos com mais de uma unidade ou produto. |
+| [Conferência Por Campanha](wms/ConferenciaCampanha/README.md) | Conferência de pedidos com mais de uma unidade ou produto. |
 | [Conferência de embarque](wms/conferenciaembarque/README.md) | Conferência dos volumes no embarque pelo coletor. |
+| [Valida Endereçamento](wms/ValidaEnderecamento/README.md) | Conferência dos volumes no embarque pelo coletor. |
 | [Pré-separação](wms/preseparacao/README.md) | Pré-separação de produtos para um endereço de destino e geração do pedido. |
 | [Separação por Onda](wms/separacaoporonda/README.md) | Geração, consulta e importação de ondas de separação. |
 | [Leitura de código de barras](wms/leiturabarras/README.md) | Regras de identificação do produto pela leitura (EAN, CLAC, DUN-14). |
