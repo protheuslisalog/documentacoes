@@ -204,7 +204,7 @@ Se localizado um pedido para a onda ou com a composição do pedido base informa
 
 > ATENÇÃO → Serão atribuidos apenas pedidos no status A CONFERIR sem recurso humano atribuído ou com o recurso humano do usuário logado, a ordem para atribuição do pedido seguirá: Data do pedido, Prioridade (configurada no cadastro GrupoXCampanha), Campanha.
 
-Durante a conferência por composição, pressione `Ctrl + T` para consultar a composição (produtos e quantidades) e o número da onda aparece no rodapé da tela. Quando não houver mais pedidos, é apresentada a mensagem **Nunhum encontrado para onda/composicao ESC para sair**.
+Durante a conferência por composição, pressione `Ctrl + T` para consultar a composição (produtos e quantidades) e o número da onda aparece no rodapé da tela. Quando não houver mais pedidos, é apresentada a mensagem **Nenhum encontrado para onda/composicao ESC para sair**.
 
 💡 Sugestão: Acessar o monitor `Similares` no Annalisa para obter a quantidade de pedidos e os pedidos de uma mesma composição.
 
