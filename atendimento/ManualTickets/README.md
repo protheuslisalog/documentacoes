@@ -379,14 +379,39 @@ Envie um e-mail para `ticket@lisalogsistema.com.br`. O assunto vira o título e 
 
 | Nº | Campo | Descrição |
 |---|---|---|
-| 1 | **Para** | `ticket@lisalogsistema.com.br` |
-| 2 | **Cc** | Pessoas que também recebem a confirmação (opcional). |
-| 3 | **Assunto** | Título do ticket. |
-| 4 | **Corpo** | Descrição do problema. Pode ter prints colados. |
+| 1 | **Para** | **Somente** `ticket@lisalogsistema.com.br`. Não adicione outros e-mails. |
+| 2 | **Cc** | Pessoas fora da T.I. que também devem receber a confirmação (opcional). Não copie ninguém da T.I. nem o `helpdesk@lisalog.com.br`. |
+| 3 | **Assunto** | Título do ticket, claro e direto. |
+| 4 | **Corpo** | Descrição detalhada do problema (veja **Detalhe bem o chamado**, abaixo). Pode ter prints colados. |
 | 5 | **Anexos** | Arquivos enviados pelo clipe são gravados no ticket. |
 | 6 | **Enviar** | Envia o e-mail. |
 
 > Exemplo ilustrativo: o programa de e-mail de cada pessoa pode ter outra aparência.
+
+### Atenção
+
+> ⚠️ **Antes de enviar o e-mail do ticket:**
+>
+> - **Não encaminhe e-mails** para `ticket@lisalogsistema.com.br`. Escreva sempre um **e-mail novo**, explicando o que precisa.
+> - No campo **Para**, coloque **somente** `ticket@lisalogsistema.com.br`. **Não adicione mais nenhum e-mail** nesse campo.
+> - **Não copie ninguém da T.I.**: todos da T.I. já recebem os tickets.
+> - **Não copie** o `helpdesk@lisalog.com.br`.
+> - **Cuidado ao responder os tickets**: use **Responder**, mantenha o assunto como veio (com o código `###`) e, antes de enviar, confira os campos **Para** e **Cc**.
+
+### Detalhe bem o chamado
+
+Um chamado bem descrito é atendido mais rápido e evita idas e vindas de perguntas. No corpo do e-mail, informe:
+
+| Informação | Exemplo |
+|---|---|
+| **O que aconteceu** | "Ao gerar a etiqueta, aparece a mensagem Impressora não encontrada." |
+| **Onde** | Filial, módulo, rotina ou tela. |
+| **Desde quando** | Data e hora em que começou, ou se acontece sempre. |
+| **Com o quê** | Números de pedido, nota, produto, endereço ou ticket anterior. |
+| **O que já foi feito** | O que já tentou antes de abrir o ticket. |
+| **Mensagem de erro** | O texto completo do erro e um **print** da tela. |
+
+> Evite descrições curtas como "o sistema não funciona" ou "preciso de acesso". Veja os exemplos do item [3.6](#36-abrir-um-novo-ticket).
 
 Em poucos minutos chega a confirmação **Ticket registrado**, com o número, a descrição gravada e os anexos registrados.
 
@@ -410,11 +435,13 @@ Todo e-mail de ticket tem no assunto o número e um código como `###004873|Fili
 |---|---|---|
 | 1 | **E-mail do ticket** | Aviso recebido, com o código `###` no assunto. |
 | 2 | **Responder** | Responde para o ticket. |
-| 3 | **Responder a todos** | Também funciona; as pessoas em cópia recebem a resposta. |
+| 3 | **Responder a todos** | Também funciona; as pessoas em cópia recebem a resposta. Antes de enviar, confira **Para** e **Cc** e retire quem não deve estar no e-mail. |
 | 4 | **Assunto** | Deixar como veio, com o `RE:` e o código `###`. |
 | 5 | **Mensagem** | Só o que é novo. O histórico de baixo não é gravado de novo. |
 
-> Para pedir ajuda sobre um e-mail recebido de outra pessoa, **encaminhe** esse e-mail para `ticket@lisalogsistema.com.br` e escreva em cima o que precisa. Um ticket novo é aberto com o conteúdo.
+> ⚠️ **Cuidado ao responder os tickets:** no campo **Para** deve ficar **somente** `ticket@lisalogsistema.com.br`. Não copie ninguém da T.I. (todos já recebem) nem o `helpdesk@lisalog.com.br`.
+
+> Para pedir ajuda sobre um e-mail recebido de outra pessoa, **não encaminhe** esse e-mail. Abra um **e-mail novo** para `ticket@lisalogsistema.com.br`, explique o que precisa e cole o trecho importante ou anexe um **print** do e-mail.
 
 ---
 
@@ -491,7 +518,10 @@ O botão **Acompanhar no Painel de Tickets** abre o painel (`https://lisatickets
 10. Imagens da assinatura do e-mail são ignoradas. Uma única imagem colada no corpo é tratada como assinatura: mande o print como anexo.
 11. Respostas automáticas (férias, não entrega) são ignoradas e não abrem ticket.
 12. Use o e-mail da empresa cadastrado no usuário do Protheus, para o ticket ficar no seu nome.
-13. Se a confirmação **Ticket registrado** ou **Interação registrada** não chegar em até 2 horas (conferido o Spam), avise `helpdesk@lisalog.com.br` com o assunto, a data e a hora do e-mail enviado.
+13. Não encaminhe e-mails para `ticket@lisalogsistema.com.br`: abra sempre um e-mail novo.
+14. No campo **Para**, somente `ticket@lisalogsistema.com.br`. Não copie ninguém da T.I. (todos já recebem) nem o `helpdesk@lisalog.com.br`.
+15. Detalhe bem o chamado: o que aconteceu, onde, desde quando, números envolvidos e print do erro.
+16. Se a confirmação **Ticket registrado** ou **Interação registrada** não chegar em até 2 horas (conferido o Spam), avise `helpdesk@lisalog.com.br` com o assunto, a data e a hora do e-mail enviado.
 
 ---
 

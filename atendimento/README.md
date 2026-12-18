@@ -102,8 +102,39 @@ O ticket é o registro oficial da demanda e permite:
 
 1.  Acesse o sistema ou envie e-mail para
     `ticket@lisalogsistema.com.br`;
-2.  Preencha os campos ou o e-mail com descrição clara do problema;
+2.  Preencha os campos ou o e-mail com uma descrição **clara e
+    detalhada** do problema;
 3.  Anexe prints ou documentação relevante, se necessário.
+
+> ⚠️ **Atenção ao abrir ou responder ticket por e-mail**
+>
+> -   **Não encaminhe e-mails** para `ticket@lisalogsistema.com.br`.
+>     Escreva sempre um **e-mail novo**, explicando o que precisa.
+> -   No campo **Para**, coloque **somente**
+>     `ticket@lisalogsistema.com.br`. **Não adicione mais nenhum
+>     e-mail** nesse campo.
+> -   **Não copie ninguém da T.I.**: todos da T.I. já recebem os
+>     tickets.
+> -   **Não copie** o `helpdesk@lisalog.com.br`.
+> -   **Cuidado ao responder os tickets**: use **Responder**, mantenha o
+>     assunto como veio (com o código `###`) e, antes de enviar, confira
+>     os campos **Para** e **Cc**.
+
+### Detalhe bem o chamado
+
+Um chamado bem descrito é atendido mais rápido e evita idas e vindas de
+perguntas. Informe sempre:
+
+-   **O que aconteceu:** o problema e a mensagem de erro completa;
+-   **Onde:** filial, módulo, rotina ou tela;
+-   **Desde quando:** data e hora em que começou, ou se acontece sempre;
+-   **Com o quê:** números de pedido, nota, produto, endereço ou ticket
+    anterior;
+-   **O que já foi feito:** o que já tentou antes de abrir o ticket;
+-   **Print:** da tela com o erro, sempre que possível.
+
+> Evite descrições curtas como "o sistema não funciona" ou "preciso de
+> acesso".
 
 ### 3.2 Grupo WhatsApp -- Comunicação de lentidão e quedas
 
